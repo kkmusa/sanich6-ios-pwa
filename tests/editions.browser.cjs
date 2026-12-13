@@ -105,11 +105,11 @@ async function ownWorker(page, expectedBase) {
   assert.deepEqual(registration, { scope: expectedBase, script: expectedBase + 'sw.js' });
 }
 async function showReaderControls(page) {
-  // A real wheel gesture inside the document reveals the auto-hiding toolbar.
+  // The reader intentionally ignores wheel and hover gestures. A click in the
+  // top reveal zone opens the toolbar on desktop.
   const box = await page.locator('iframe').boundingBox();
   assert.ok(box);
-  await page.mouse.move(box.x + box.width / 2, box.y + Math.min(200, box.height - 20));
-  await page.mouse.wheel(0, 1);
+  await page.mouse.click(box.x + box.width / 2, box.y + 20);
   await page.frameLocator('iframe').locator('.vnr-position:not(.vnr-position-idle)').waitFor();
   // Enter keyboard interaction so focus keeps the toolbar visible while images settle.
   // Shift changes neither the slider value nor the document's reading position.
