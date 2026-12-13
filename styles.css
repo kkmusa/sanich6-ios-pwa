@@ -539,6 +539,10 @@ select {
   margin: 0 0 7px;
   font-size: 15px;
 }
+.assistant-extra-block h5 {
+  margin: 12px 0 0;
+  font-size: 14px;
+}
 .assistant-extra-block ul {
   margin: 9px 0 0;
   padding-left: 20px;
@@ -556,6 +560,38 @@ select {
   font-size: 17px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
+}
+.assistant-formula-label {
+  margin-bottom: 8px;
+  color: #7a4a00;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.assistant-equation {
+  display: grid;
+  gap: 5px;
+}
+.assistant-equation span:last-child:not(:first-child) {
+  padding-left: 18px;
+}
+.assistant-section + .assistant-section {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid #e3d39c;
+}
+.assistant-section h3 {
+  margin: 0 0 9px;
+}
+.assistant-section p {
+  margin: 8px 0;
+}
+.assistant-section ul {
+  margin: 8px 0 0;
+  padding-left: 22px;
+}
+.assistant-section li + li {
+  margin-top: 6px;
 }
 .assistant-extra-conclusion {
   padding-top: 12px;

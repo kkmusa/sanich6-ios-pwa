@@ -26,12 +26,22 @@ function assistantExtra(extra) {
   if (!extra?.summary || !extra.blocks?.length) return '';
   const blocks = extra.blocks
     .map(
-      (block) => `<section class="assistant-extra-block"><h4>${esc(block.title)}</h4><div>${esc(block.text)}</div><div class="assistant-formula">${esc(block.formula)}</div><ul>${block.terms.map((term) => `<li>${esc(term)}</li>`).join('')}</ul></section>`,
+      (block) => {
+        const [left, ...right] = String(block.formula || '').split('='),
+          expression = right.join('=').trim();
+        return `<section class="assistant-extra-block"><h4>${esc(block.title)}</h4><div>${esc(block.text)}</div><div class="assistant-formula"><div class="assistant-formula-label">Формула</div><div class="assistant-equation"><span>${esc(left.trim())}${expression ? ' =' : ''}</span>${expression ? `<span>${esc(expression)}</span>` : ''}</div></div><h5>Обозначения и единицы измерения</h5><ul>${block.terms.map((term) => `<li>${esc(term)}</li>`).join('')}</ul></section>`;
+      },
     )
     .join('');
   return `<details class="assistant-extra"><summary>${esc(extra.summary)}</summary><div class="assistant-extra-body"><div>${esc(extra.intro)}</div>${blocks}<div class="assistant-extra-conclusion">${esc(extra.conclusion)}</div></div></details>`;
 }
 function assistantCard(topic, heading = '', className = '') {
+  if (topic.sections?.length) {
+    const sections = topic.sections
+      .map((section) => `<section class="assistant-section"><h3>${esc(section.title)}</h3>${section.paragraphs.map((paragraph) => `<p>${esc(paragraph)}</p>`).join('')}${section.items?.length ? `<ul>${section.items.map((item) => `<li>${esc(item)}</li>`).join('')}</ul>` : ''}${section.note ? `<p>${esc(section.note)}</p>` : ''}</section>`)
+      .join('');
+    return `<div class="card warning-card ref-text ${className}">${heading ? `<h2>${esc(heading)}</h2>` : ''}${sections}</div>`;
+  }
   const hasCauses = !topic.preserve && /^(?:Основные\s+)?возможные причины(?:\s+[^:]*)?:/i.test(topic.steps[0] || '');
   const firstAction = hasCauses ? 1 : 0,
     actions = topic.steps

@@ -164,12 +164,15 @@ test('three editions have separate install identities, correct assistant access 
       assert.equal(await page.title(), editionNames[edition]);
       await calculateHead(page);
       await go(page, 'assistant');
-      assert.equal(await page.locator('.assistant-topic').count(), edition === 'bez' ? 0 : 10);
+      assert.equal(await page.locator('.assistant-topic').count(), edition === 'bez' ? 0 : edition === 'author' ? 11 : 10);
     }
     assert.equal(new Set(identities).size, 3);
     const original = await authorPage.evaluate(() => assistantTopics.map(t => ({ title: t.title, steps: t.steps, preserve: t.preserve })));
     const formal = await formalPage.evaluate(() => assistantTopics.map(t => ({ title: t.title, steps: t.steps, preserve: t.preserve })));
-    assert.deepEqual(formal.map(t => t.title), original.map(t => t.title));
+    assert.deepEqual(
+      formal.map(t => t.title),
+      original.filter(t => t.title !== 'Работа в зимний период').map(t => t.title),
+    );
     assert.notDeepEqual(formal, original);
     assert.equal(await authorPage.locator('script[src*="assistant-reglament-data"]').count(), 0);
     assert.equal(await formalPage.locator('script[src*="assistant-reglament-data"]').count(), 1);
@@ -230,10 +233,15 @@ test('three editions have separate install identities, correct assistant access 
           assert.match(await extra.evaluate(node => node.previousElementSibling.textContent), /^3\./);
           await extra.locator('summary').click();
           assert.equal(await extra.locator('.assistant-formula').count(), 3);
-          assert.deepEqual(await extra.locator('.assistant-formula').allTextContents(), [
-            'tрасч = Hст1 × BНКТ / QЭЦН',
-            'QЭЦН = Hст1 × BНКТ / tфакт',
-            'QЭЦН = VНКТ × ΔH × 1440 / (1000 × tзам)',
+          assert.deepEqual(await extra.locator('.assistant-equation').allTextContents(), [
+            'tрасч =Hст1 × BНКТ / QЭЦН',
+            'QЭЦН =Hст1 × BНКТ / tфакт',
+            'QЭЦН =VНКТ × ΔH × 1440 / (1000 × tзам)',
+          ]);
+          assert.deepEqual(await extra.locator('.assistant-extra-block h5').allTextContents(), [
+            'Обозначения и единицы измерения',
+            'Обозначения и единицы измерения',
+            'Обозначения и единицы измерения',
           ]);
           assert.match(await extra.textContent(), /15 минут.*НКТ 60 мм.*НРХ.*негерметичность лифта НКТ/s);
         }

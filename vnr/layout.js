@@ -72,6 +72,8 @@
     target instanceof Element &&
     (controlBars.some((bar) => bar.contains(target)) ||
       panels.some((panel) => panel.contains(target)));
+  const inRevealZone = (clientY) =>
+    Number.isFinite(clientY) && clientY <= Math.min(180, Math.max(96, innerHeight * 0.18));
   function setReadingIdle(idle) {
     document.body.classList.toggle('vnr-reading-idle', idle);
     if (window.parent !== window)
@@ -104,7 +106,7 @@
     (event) => {
       keyboardInput = false;
       if (inControls(event.target)) pointers.add(event.pointerId);
-      showControls();
+      if (pointers.has(event.pointerId) || inRevealZone(event.clientY)) showControls();
     },
     { capture: true, passive: true },
   );
@@ -112,8 +114,8 @@
     window.addEventListener(
       type,
       (event) => {
-        pointers.delete(event.pointerId);
-        showControls();
+        const wasInControls = pointers.delete(event.pointerId);
+        if (wasInControls) showControls();
       },
       { capture: true, passive: true },
     );
@@ -123,7 +125,8 @@
     (event) => {
       keyboardInput = false;
       if (inControls(event.target)) touchingControls = true;
-      showControls();
+      const touch = event.touches[0];
+      if (touchingControls || inRevealZone(touch?.clientY)) showControls();
     },
     { capture: true, passive: true },
   );
@@ -131,13 +134,14 @@
     window.addEventListener(
       type,
       (event) => {
+        const wasTouchingControls = touchingControls;
         if (!event.touches.length) touchingControls = false;
-        showControls();
+        if (wasTouchingControls) showControls();
       },
       { capture: true, passive: true },
     );
-  for (const type of ['scroll', 'wheel', 'touchmove', 'pointermove'])
-    window.addEventListener(type, showControls, { capture: true, passive: true });
+  // Scrolling, swiping and mouse movement in the document do not reopen the
+  // interface. It is revealed only by a press in the top zone or by keyboard use.
   document.addEventListener('keydown', () => {
     keyboardInput = true;
     showControls();

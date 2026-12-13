@@ -881,7 +881,7 @@ test('new shell activation preserves existing VNR, photos and unrelated caches',
     await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
     const keys = await page.evaluate(() => caches.keys());
     assert.ok(!keys.includes('operator-dng-pwa-v21'));
-    assert.ok(keys.includes('operator-dng-pwa-v3.0.37'));
+    assert.ok(keys.includes('operator-dng-pwa-v3.0.38'));
     assert.ok(keys.includes('unrelated-app'));
     const present = await page.evaluate(async () => {
       const a = await (await caches.open('operator-dng-vnr-pages-v1')).match('vnr/pages/001.jpg'),
@@ -1351,7 +1351,7 @@ test('home is compact, product identity is Operator DNG, and technologist tools 
     }
   }));
 
-test('VNR position controls hide after idle and return after touch and keyboard input', () =>
+test('VNR controls stay hidden while reading and return from the top zone or keyboard', () =>
   withPage(async (page) => {
     await go(page, 'vnr');
     const frame = page.frameLocator('iframe');
@@ -1365,17 +1365,29 @@ test('VNR position controls hide after idle and return after touch and keyboard 
     assert.equal(await frame.locator('.vnr-tools').evaluate((node) => getComputedStyle(node).opacity), '0');
     const beforeHost = await page.locator('.vnr-host').boundingBox();
     await frame.locator('#page-1 img').tap({ position: { x: 40, y: 260 } });
+    assert.equal(await bar.evaluate((node) => node.classList.contains('vnr-position-idle')), true);
+    assert.equal(await page.locator('.vnr-screen').evaluate((node) => node.classList.contains('vnr-reading-idle')), true);
+    await frame.locator('body').dispatchEvent('pointerdown', { pointerId: 91, pointerType: 'touch', clientY: 20 });
+    await frame.locator('body').dispatchEvent('pointerup', { pointerId: 91, pointerType: 'touch', clientY: 20 });
+    await page.waitForTimeout(250);
     assert.equal(await bar.evaluate((node) => node.classList.contains('vnr-position-idle')), false);
     assert.equal(await page.locator('.vnr-screen').evaluate((node) => node.classList.contains('vnr-reading-idle')), false);
-    await page.waitForTimeout(250);
     assert.equal(await frame.locator('.vnr-tools').evaluate((node) => getComputedStyle(node).opacity), '1');
     const afterHost = await page.locator('.vnr-host').boundingBox();
     assert.ok(beforeHost.height > afterHost.height, 'Скрытая верхняя панель должна увеличивать область чтения');
     await frame.locator('.vnr-position-idle').waitFor({ state: 'attached' });
+    await frame.locator('body').dispatchEvent('pointermove', { pointerId: 93, pointerType: 'mouse', clientY: 10 });
+    await page.waitForTimeout(100);
+    assert.equal(await bar.evaluate((node) => node.classList.contains('vnr-position-idle')), true);
+    await frame.locator('body').dispatchEvent('pointerdown', { pointerId: 94, pointerType: 'mouse', clientY: 20 });
+    await frame.locator('body').dispatchEvent('pointerup', { pointerId: 94, pointerType: 'mouse', clientY: 20 });
+    assert.equal(await bar.evaluate((node) => node.classList.contains('vnr-position-idle')), false);
+    await frame.locator('.vnr-position-idle').waitFor({ state: 'attached' });
     await frame.locator('#vnr-position').press('ArrowRight');
     await page.waitForTimeout(1700);
     assert.equal(await bar.evaluate((node) => node.classList.contains('vnr-position-idle')), false);
-    await frame.locator('#page-1 img').tap({ position: { x: 40, y: 260 } });
+    await frame.locator('body').dispatchEvent('pointerdown', { pointerId: 92, pointerType: 'touch', clientY: 20 });
+    await frame.locator('body').dispatchEvent('pointerup', { pointerId: 92, pointerType: 'touch', clientY: 20 });
     await frame.locator('.vnr-position-idle').waitFor({ state: 'attached' });
     assert.equal(await frame.locator('#vnr-search').isVisible(), true);
     assert.equal(await frame.locator('#vnr-zoom-in').isVisible(), true);
