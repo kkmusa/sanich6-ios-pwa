@@ -17,7 +17,7 @@ let viewerZoom = Number.isFinite(viewerSaved.zoom)
     ? Math.max(0.75, Math.min(3, viewerSaved.zoom))
     : 1,
   viewerPage = Number.isInteger(viewerSaved.page)
-    ? Math.max(1, Math.min(207, viewerSaved.page))
+    ? Math.max(1, Math.min(215, viewerSaved.page))
     : 1;
 let matches = [],
   selected = -1;

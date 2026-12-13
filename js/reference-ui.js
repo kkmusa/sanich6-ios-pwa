@@ -64,7 +64,7 @@ async function renderVnr() {
     host.className = 'vnr-host';
     host.removeAttribute('role');
     host.innerHTML =
-      '<iframe src="vnr/index.html" title="Регламент ВНР, 207 страниц" loading="eager" referrerpolicy="same-origin"></iframe>';
+      '<iframe src="vnr/index.html" title="Регламент ВНР, 215 страниц" loading="eager" referrerpolicy="same-origin"></iframe>';
   } catch {
     if (host.isConnected)
       host.textContent =
@@ -76,7 +76,7 @@ async function renderVnr() {
 function renderReference() {
   app.innerHTML = screen(
     `${topbar('Справочник')}<main class="content stack">
-${refCard('📖', 'Регламент ВНР', 'Полный документ: 207 страниц, ссылки и поиск', "go('vnr')")}
+${refCard('📖', 'Регламент ВНР', 'Полный документ: 215 страниц, ссылки и поиск', "go('vnr')")}
 ${refCard('pedCooling', 'Необходимый приток для охлаждения ПЭД', 'Расчёт притока при номинальной и фактической загрузке', "go('ped')")}
 ${refCard('⏱', 'Работа ПЭД при недостаточном притоке', 'Допустимое время работы и охлаждения', "openRefKey('pedLowFlow')")}
 ${refCard('🌡', 'Температурные группы ПЭД', 'Допустимая температура пластовой жидкости', "openRefKey('pedTemp')")}

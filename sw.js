@@ -1,31 +1,31 @@
-const CACHE = 'operator-dng-pwa-v3.0.36';
+const CACHE = 'operator-dng-pwa-v3.0.37';
 const VNR_CACHE = 'operator-dng-vnr-pages-v1';
-const VNR_TOTAL = 207;
+const VNR_TOTAL = 215;
 const OP_CACHE = 'operator-dng-photos-v1';
 const SHELL = [
   './',
   './index.html',
-  './js/offline-worker.js?v=3.0.36',
-  './styles.css?v=3.0.36',
-  './js/core.js?v=3.0.36',
-  './js/calculation-help-data.js?v=3.0.36',
-  './js/rpd-help-data.js?v=3.0.36',
-  './js/calculation-help.js?v=3.0.36',
-  './js/ui-components.js?v=3.0.36',
-  './js/math.js?v=3.0.36',
-  './js/calculators.js?v=3.0.36',
-  './js/manual.js?v=3.0.36',
-  './js/engineering.js?v=3.0.36',
-  './js/reference-data.js?v=3.0.36',
-  './js/reference-ui.js?v=3.0.36',
-  './js/ped.js?v=3.0.36',
-  './js/operator-data.js?v=3.0.36',
-  './js/operators.js?v=3.0.36',
-  './js/bootstrap.js?v=3.0.36',
+  './js/offline-worker.js?v=3.0.37',
+  './styles.css?v=3.0.37',
+  './js/core.js?v=3.0.37',
+  './js/calculation-help-data.js?v=3.0.37',
+  './js/rpd-help-data.js?v=3.0.37',
+  './js/calculation-help.js?v=3.0.37',
+  './js/ui-components.js?v=3.0.37',
+  './js/math.js?v=3.0.37',
+  './js/calculators.js?v=3.0.37',
+  './js/manual.js?v=3.0.37',
+  './js/engineering.js?v=3.0.37',
+  './js/reference-data.js?v=3.0.37',
+  './js/reference-ui.js?v=3.0.37',
+  './js/ped.js?v=3.0.37',
+  './js/operator-data.js?v=3.0.37',
+  './js/operators.js?v=3.0.37',
+  './js/bootstrap.js?v=3.0.37',
   './manifest.webmanifest',
   './assets/logo.png',
   './assets/PedCoolingDatabase.json',
-  './assets/PedCoolingDatabase.json?v=3.0.36',
+  './assets/PedCoolingDatabase.json?v=3.0.37',
   './assets/PedCoolingCatalog-v7.json',
   './assets/ic_manual_debit.png',
   './assets/ic_ped_cooling.png',
@@ -44,13 +44,13 @@ self.addEventListener('install', (event) =>
         try {
           await cache.addAll([
             './vnr/index.html',
-            './vnr/search-data.js?v=3.0.36',
-            './vnr/reader.js?v=3.0.36',
-            './vnr/toolbar.js?v=3.0.36',
-            './vnr/offline.js?v=3.0.36',
-            './vnr/bookmarks.js?v=3.0.36',
-            './vnr/layout.css?v=3.0.36',
-            './vnr/layout.js?v=3.0.36',
+            './vnr/search-data.js?v=3.0.37',
+            './vnr/reader.js?v=3.0.37',
+            './vnr/toolbar.js?v=3.0.37',
+            './vnr/offline.js?v=3.0.37',
+            './vnr/bookmarks.js?v=3.0.37',
+            './vnr/layout.css?v=3.0.37',
+            './vnr/layout.js?v=3.0.37',
           ]);
         } catch {}
       })

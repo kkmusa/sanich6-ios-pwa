@@ -39,7 +39,7 @@
   document.getElementById('vnr-zoom-in').onclick = () => zoom(0.25);
   function pageGo() {
     const value = Number(document.getElementById('vnr-page').value);
-    if (Number.isInteger(value) && value >= 1 && value <= 207) jumpPage(value);
+    if (Number.isInteger(value) && value >= 1 && value <= 215) jumpPage(value);
   }
   document.getElementById('vnr-page-go').onclick = pageGo;
   document.getElementById('vnr-page').onkeydown = (event) => {

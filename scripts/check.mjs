@@ -73,12 +73,12 @@ const viewer = read('vnr/index.html'),
   pages = [...viewer.matchAll(/<section class="page" id="page-(\d+)"/g)].map((m) => Number(m[1]));
 assert.deepEqual(
   pages,
-  Array.from({ length: 207 }, (_, i) => i + 1),
+  Array.from({ length: 215 }, (_, i) => i + 1),
 );
 for (const [, ref] of viewer.matchAll(/<script src="([^"]+)"/g)) exists(`vnr/${ref}`);
 for (const [, ref] of viewer.matchAll(/<link[^>]+href="([^"]+)"/g)) exists(`vnr/${ref}`);
 const images = [...viewer.matchAll(/<img src="pages\/(\d{3}\.jpg)" width="(\d+)" height="(\d+)"/g)];
-assert.equal(images.length, 207);
+assert.equal(images.length, 215);
 for (const [, name] of images) {
   const bytes = fs.readFileSync(path.join(root, 'vnr/pages', name));
   assert.equal(bytes[0], 255);
@@ -87,11 +87,11 @@ for (const [, name] of images) {
 }
 assert.equal(
   fs.readdirSync(path.join(root, 'vnr/pages')).filter((name) => name.endsWith('.jpg')).length,
-  207,
+  215,
 );
 const data = {};
 vm.runInNewContext(read('vnr/search-data.js') + '\n;globalThis.pages=wordPages;', data);
-assert.equal(data.pages.length, 207);
+assert.equal(data.pages.length, 215);
 let words = 0;
 for (const page of data.pages) {
   assert.ok(page.length > 0);
@@ -104,9 +104,9 @@ for (const page of data.pages) {
   }
 }
 const internal = [...viewer.matchAll(/onclick="jumpPage\((\d+)\);return false"/g)];
-assert.equal(internal.length, 335);
-assert.equal((viewer.match(/class="link-hotspot"/g) || []).length, 338);
-for (const [, page] of internal) assert.ok(Number(page) >= 1 && Number(page) <= 207);
+assert.equal(internal.length, 582);
+assert.equal((viewer.match(/class="link-hotspot"/g) || []).length, 586);
+for (const [, page] of internal) assert.ok(Number(page) >= 1 && Number(page) <= 215);
 const stations = {};
 vm.runInNewContext(read('js/operator-data.js') + '\n;globalThis.steps=operatorSteps;', stations);
 let steps = 0;
@@ -138,5 +138,5 @@ for (const row of db) {
   }
 }
 console.log(
-  `OK ${version} (${edition}): 207 pages, ${words} search words, 335 internal + 3 external links, ${steps} station steps, ${photos.size} photos, ${db.length} PED records; scripts, manifest and cache assets valid.`,
+  `OK ${version} (${edition}): 215 pages, ${words} search words, 582 internal + 4 external links, ${steps} station steps, ${photos.size} photos, ${db.length} PED records; scripts, manifest and cache assets valid.`,
 );

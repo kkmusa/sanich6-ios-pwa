@@ -321,7 +321,7 @@ test('shell, VNR index and every station photo work offline', () =>
     assert.ok(assets.every(Boolean));
     const documentAvailable = await page.evaluate(async () => {
       const r = await fetch('vnr/index.html');
-      return r.ok && (await r.text()).includes('page-207');
+      return r.ok && (await r.text()).includes('page-215');
     });
     assert.equal(documentAvailable, true);
     const layoutAvailable = await page.evaluate(async () => {
@@ -423,7 +423,7 @@ test('all routes render; operating screens use existing mathematical functions',
       'Работа: 190 мин\nОтстой: 170 мин\nВремя слива: 60 мин\nМинимальный цикл: 180 мин\nВыбранный цикл подходит',
     );
   }));
-test('VNR index: 207 sections, 338 links, phrase search, highlight, arrows and clearing', () =>
+test('VNR index: 215 sections, 586 links, phrase search, highlight, arrows and clearing', () =>
   withPage(async (page) => {
     await go(page, 'vnr');
     const frame = page.frameLocator('iframe');
@@ -431,8 +431,8 @@ test('VNR index: 207 sections, 338 links, phrase search, highlight, arrows and c
     await page.waitForFunction(
       () => document.querySelector('iframe')?.contentDocument.readyState === 'complete',
     );
-    assert.equal(await frame.locator('section.page').count(), 207);
-    assert.equal(await frame.locator('.link-hotspot').count(), 338);
+    assert.equal(await frame.locator('section.page').count(), 215);
+    assert.equal(await frame.locator('.link-hotspot').count(), 586);
     await frame.locator('#vnr-search').fill('ТЕХНОЛОГИЧЕСКАЯ ИНСТРУКЦИЯ');
     await page.waitForFunction(() => {
       const f = document.querySelector('iframe')?.contentDocument;
@@ -458,7 +458,7 @@ test('VNR index: 207 sections, 338 links, phrase search, highlight, arrows and c
         .filter((code) => /jumpPage\(/.test(code))
         .filter((code) => {
           const n = Number(code.match(/jumpPage\((\d+)\)/)?.[1]);
-          return !Number.isInteger(n) || n < 1 || n > 207;
+          return !Number.isInteger(n) || n < 1 || n > 215;
         }),
     );
     assert.deepEqual(invalid, []);
@@ -497,8 +497,8 @@ test('Android engineering calculators: motor swap, temperature cap, potential an
     assert.ok((await page.locator('.history-item').count()) >= 3);
   }));
 test(
-  'complete VNR: download 207 pages, reload offline and decode every image',
-  { timeout: 120000 },
+  'complete VNR: download 215 pages, reload offline and decode every image',
+  { timeout: 300000 },
   () =>
     withPage(async (page, context) => {
       await page.evaluate(() => navigator.serviceWorker.ready);
@@ -509,19 +509,28 @@ test(
       await page.waitForFunction(
         () => document.querySelector('iframe')?.contentDocument.readyState === 'complete',
       );
+      if (!(await frame.locator('#vnr-download').isVisible()))
+        await frame.locator('#vnr-offline-open').click();
       await frame.locator('#vnr-download').click();
-      await page.waitForFunction(
-        () =>
-          document.querySelector('iframe')?.contentDocument.querySelector('#vnr-download-status')
-            ?.textContent === 'Готово: 207 страниц доступны офлайн',
-        null,
-        { timeout: 90000 },
-      );
+      try {
+        await page.waitForFunction(
+          () => {
+            const text = document.querySelector('iframe')?.contentDocument
+              .querySelector('#vnr-download-status')?.textContent || '';
+            return text.startsWith('Готово: 215') || text.startsWith('Все 215');
+          },
+          null,
+          { timeout: 30000 },
+        );
+      } catch (error) {
+        const status = await frame.locator('#vnr-download-status').textContent();
+        throw new Error(`${error.message}; VNR status: ${status}`);
+      }
       assert.equal(
         await page.evaluate(
           async () => (await (await caches.open('operator-dng-vnr-pages-v1')).keys()).length,
         ),
-        207,
+        215,
       );
       await context.setOffline(true);
       await page.reload();
@@ -551,7 +560,7 @@ test(
         }
         return results;
       });
-      assert.equal(decoded.length, 207);
+      assert.equal(decoded.length, 215);
       for (const image of decoded) {
         assert.equal(image.ok, true, image.page);
         assert.equal(image.width, image.expectedWidth, image.page);
@@ -590,13 +599,13 @@ test(
         return { checked, error: null };
       });
       assert.equal(links.error, null, JSON.stringify(links));
-      assert.equal(links.checked, 335);
+      assert.equal(links.checked, 582);
       const external = await page.evaluate(() =>
         [...document.querySelector('iframe').contentDocument.querySelectorAll('.link-hotspot')]
           .filter((el) => (el.getAttribute('onclick') || '').startsWith('openExternal'))
           .map((el) => el.getAttribute('onclick')),
       );
-      assert.equal(external.length, 3);
+      assert.equal(external.length, 4);
       for (const handler of external) assert.match(handler, /openExternal\("(?:https?:|mailto:)/);
     }),
 );
@@ -811,7 +820,7 @@ test('VNR zoom preserves the actual reading location after scrolling, page jumps
       scrollTo(0, p.offsetTop + p.offsetHeight * 0.37 - line);
     });
     await page.waitForFunction(
-      () => document.querySelector('#vnr-position-label').textContent === '87/207',
+      () => document.querySelector('#vnr-position-label').textContent === '87/215',
     );
     const before = await position(87);
     for (const control of [
@@ -872,7 +881,7 @@ test('new shell activation preserves existing VNR, photos and unrelated caches',
     await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
     const keys = await page.evaluate(() => caches.keys());
     assert.ok(!keys.includes('operator-dng-pwa-v21'));
-    assert.ok(keys.includes('operator-dng-pwa-v3.0.36'));
+    assert.ok(keys.includes('operator-dng-pwa-v3.0.37'));
     assert.ok(keys.includes('unrelated-app'));
     const present = await page.evaluate(async () => {
       const a = await (await caches.open('operator-dng-vnr-pages-v1')).match('vnr/pages/001.jpg'),
@@ -1168,7 +1177,7 @@ test('version 3: VNR slider, persistent bookmarks, duplicate prevention and dism
       document
         .querySelector('iframe')
         .contentDocument.querySelector('#vnr-position-label')
-        .textContent.startsWith('207/'),
+        .textContent.startsWith('215/'),
     );
     await page.reload();
     await page.locator('.hero').waitFor();

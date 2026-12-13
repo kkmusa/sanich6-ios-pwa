@@ -415,7 +415,7 @@ function renderSko() {
   let variant = 'direct',
     selectedTubing = '73';
   app.innerHTML =
-    screen(`${topbar('Объём СКО')}<main class="content stack"><div class="section-title">Выберите вариант обработки</div><div class="radio-list" id="variants">${variants.map(([key, title], i) => `<div class="radio-item pressable ${i === 0 ? 'active' : ''}" role="button" tabindex="0" data-v="${key}">${esc(title)}</div>`).join('')}</div>${field('skoDepth', 'Глубина спуска ЭЦН, м')}
+    screen(`${topbar('Объём продавочной жидкости')}<main class="content stack"><div class="section-title">Выберите вариант обработки</div><div class="radio-list" id="variants">${variants.map(([key, title], i) => `<div class="radio-item pressable ${i === 0 ? 'active' : ''}" role="button" tabindex="0" data-v="${key}">${esc(title)}</div>`).join('')}</div>${field('skoDepth', 'Глубина спуска ЭЦН, м')}
  <div id="skoGeometryWrap" class="stack" hidden>${selectField('skoCasing', 'Наружный диаметр ЭК', Object.keys(casingWalls), '146')}<div id="skoWallWrap"></div></div>
  <div id="skoTubingWrap" class="field"><label>НКТ</label><div class="nkt-grid">${['60', '73', '89'].map((t) => `<button type="button" class="nkt-option ${t === '73' ? 'active' : ''}" data-t="${t}">${t} мм</button>`).join('')}</div><div class="hint" id="skoTubingVolume"></div></div>
  <div id="liveResult">${resultCard('Общий объём обработки', '', 'Введите параметры')}</div><div class="hint">Расчёт по формулам регламента. Технология, концентрация кислоты и окончательный объём определяются Планом-заказом и технологической службой.</div></main>`);
@@ -439,7 +439,7 @@ function renderSko() {
     const value = `${fmt(treatment.total)} м³`;
     setResult('Общий объём обработки', value);
     state.last = {
-      title: 'Объём СКО',
+      title: 'Объём продавочной жидкости',
       method: variants.find(([key]) => key === variant)[1],
       result: value,
       details:
@@ -721,7 +721,7 @@ function renderTechnologist() {
     ${menuCard('НКТ', 'Оптимальный диаметр НКТ', 'Выбор 60, 73 или 89 мм по условиям таблицы', 'optimalTubing')}
     ${menuCard('Kп', 'Коэффициент подачи насоса', 'Текущий коэффициент наполнения оборудования', 'pumpFill')}
     ${menuCard('↑', 'Уменьшение глубины спуска УЭЦН', 'Проверка подъёма УЭЦН на 500 м выше', 'pumpDepthReduction')}
-    ${menuCard('sko', 'Объём СКО', 'Четыре варианта расчёта кислотной обработки', 'sko')}
+    ${menuCard('sko', 'Объём продавочной жидкости', 'Четыре варианта расчёта кислотной обработки', 'sko')}
     ${menuCard('🌡', 'Настройка температуры ТМС', 'Расчёт уставки по рабочей и максимальной температуре', 'temperatureSetpoint')}
   </main>`,
     'technologist',

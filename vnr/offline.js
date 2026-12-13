@@ -59,7 +59,7 @@
     bar.value = saved;
     label.textContent =
       saved === total
-        ? 'Все 207 страниц сохранены для офлайн-доступа'
+        ? 'Все 215 страниц сохранены для офлайн-доступа'
         : `Сохранено ${saved} из ${total} страниц`;
   };
   async function send(type) {
@@ -68,7 +68,9 @@
       return;
     }
     try {
-      const worker = await window.DngOfflineWorker.ready();
+      const bridge = window.DngOfflineWorker || window.parent?.DngOfflineWorker;
+      if (!bridge) throw new Error('модуль офлайн-загрузки не готов');
+      const worker = await bridge.ready();
       const channel = new MessageChannel();
       let timeout;
       const arm = () => {
@@ -90,7 +92,7 @@
           label.textContent =
             'Не удалось завершить: ' + data.message + '. Нажмите ещё раз для продолжения.';
         if (data.type === 'complete') {
-          label.textContent = 'Готово: 207 страниц доступны офлайн';
+          label.textContent = 'Готово: 215 страниц доступны офлайн';
           userOpened = false;
           panel.hidden = true;
         }

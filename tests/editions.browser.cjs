@@ -399,7 +399,7 @@ test('three workers preserve each other’s caches and serve their own edition a
         }
       }
       const frame = await reader(page);
-      assert.equal(await frame.locator('.page').count(), 207);
+      assert.equal(await frame.locator('.page').count(), 215);
       const decoded = await page.evaluate(async () => {
         for (const asset of ['vnr/pages/080.jpg', 'assets/operators/orion_ramp_01.jpg']) {
           const response = await fetch(asset);
