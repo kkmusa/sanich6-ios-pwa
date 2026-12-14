@@ -1,3 +1,4 @@
+import { includeSafetyMedia } from './safety-media.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -117,6 +118,7 @@ function publicationModes(directory) {
     else fs.chmodSync(file, 0o644);
   }
 }
+includeSafetyMedia(root, destination);
 publicationModes(destination);
 const built = spawnSync(process.execPath, [path.join(root, 'scripts/check.mjs'), destination], {
   stdio: 'inherit',
