@@ -49,6 +49,7 @@ function saveLastIfNeeded() {
 window.go = go;
 window.goBack = goBack;
 function renderScreen() {
+  if (['alerts', 'lessons'].includes(state.route) || state.route.startsWith('safety-')) return renderSafety();
   switch (state.route) {
     case 'home':
       return renderHome();

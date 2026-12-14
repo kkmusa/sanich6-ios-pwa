@@ -881,7 +881,7 @@ test('new shell activation preserves existing VNR, photos and unrelated caches',
     await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
     const keys = await page.evaluate(() => caches.keys());
     assert.ok(!keys.includes('operator-dng-pwa-v21'));
-    assert.ok(keys.includes('operator-dng-pwa-v3.0.42'));
+    assert.ok(keys.includes('operator-dng-pwa-v3.0.43'));
     assert.ok(keys.includes('unrelated-app'));
     const present = await page.evaluate(async () => {
       const a = await (await caches.open('operator-dng-vnr-pages-v1')).match('vnr/pages/001.jpg'),
@@ -1930,4 +1930,31 @@ test('level distinguishes vertical result and interpolated measured depth from i
     assert.match(value, /Вертикальный: 2559[,.]77 м/);
     assert.match(value, /По стволу: 2789[,.]66 м/);
     assert.equal(await page.evaluate(() => calculationHistory()[0].method), 'Пересчёт по инклинометрии');
+  }));
+
+test('safety library opens 33 distinct illustrated cards and returns to each list offline', () =>
+  withPage(async (page) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
+    await page.context().setOffline(true);
+    await page.reload();
+    await page.waitForSelector('.safety-tools');
+    const seen = new Set();
+    for (const [label, count] of [['Молнии', 4], ['Уроки', 29]]) {
+      await page.getByLabel(label, { exact: true }).click();
+      const rows = page.locator('.safety-row');
+      assert.equal(await rows.count(), count);
+      for (let i = 0; i < count; i++) {
+        await rows.nth(i).click();
+        const title = await page.locator('article h1').innerText();
+        assert.equal(await page.locator('article figure span svg').count(), 1);
+        seen.add(title);
+        assert.equal(await page.locator('article figure span').count(), 2);
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), title);
+        await page.locator('.topbar .back').click();
+        await rows.first().waitFor();
+      }
+      await page.locator('.topbar .back').click();
+    }
+    assert.equal(seen.size, 33);
   }));

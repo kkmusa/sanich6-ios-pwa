@@ -1203,3 +1203,76 @@ button {
     padding-right: env(safe-area-inset-right) !important;
   }
 }
+
+.home-hero { position: relative; }
+.safety-tools {
+  position: absolute;
+  top: calc(12px + var(--safe-top));
+  right: 10px;
+  display: flex;
+  gap: 5px;
+}
+.safety-tools button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 14px;
+  background: #fff;
+  color: #242424;
+  box-shadow: 0 2px 6px #0002;
+}
+.safety-tools button:first-child { color: #b51f37; }
+@media (max-width: 319px) { .safety-tools { flex-direction: column; } }
+.safety-page { --accent: #ffce00; --ink: #775000; --tint: #fff4cd; }
+.safety-page.is-alert { --accent: #c92f44; --ink: #a11b31; --tint: #fff0f2; }
+.safety-page h2 { font-size: 17px; margin: 20px 0 9px; }
+.safety-page > h2:first-child { margin-top: 4px; }
+.safety-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  text-align: left;
+  color: inherit;
+  font-weight: 650;
+  line-height: 1.35;
+  border-left: 5px solid var(--accent);
+  margin-bottom: 10px;
+  padding: 14px;
+  gap: 10px;
+}
+.safety-row span:last-child { color: var(--ink); font-size: 25px; }
+.safety-tools button:active, .safety-row:active { opacity: .7; }
+.safety-page small { display: block; color: #595959; font-size: 13px; font-weight: 500; margin-bottom: 4px; }
+.safety-page article { padding: 16px; line-height: 1.45; }
+.safety-page article h1 { font-size: 22px; line-height: 1.2; margin: 10px 0 18px; }
+.safety-page p { margin: 4px 0 0; }
+.safety-page figure {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 26px 1fr;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+  text-align: center;
+  font-size: 14px;
+  font-weight: bold;
+}
+.safety-page figure > svg { width: 100%; }
+.safety-page figure span svg { margin: 0 auto 8px; }
+.safety-page figure span {
+  align-self: stretch;
+  display: grid;
+  align-content: center;
+  background: #292929;
+  color: white;
+  padding: 14px 6px;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.safety-page figure span:last-child { color: #922038; background: #ffebee; }
+.safety-note { padding: 14px; margin: 18px 0; background: var(--tint); border-radius: 12px; }
+.safety-note strong { color: var(--ink); }

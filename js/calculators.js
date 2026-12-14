@@ -1,6 +1,6 @@
 function renderHome() {
   app.innerHTML = screen(
-    `<section class="hero home-hero"><img src="assets/logo.png" alt="Оператор ДНГ"><h1>Расчёты</h1>${APP_EDITION !== 'author' ? `<div class="edition-label">${esc(APP_NAME)}</div>` : ''}</section><main class="content stack">
+    `<section class="hero home-hero">${safetyButtons()}<img src="assets/logo.png" alt="Оператор ДНГ"><h1>Расчёты</h1>${APP_EDITION !== 'author' ? `<div class="edition-label">${esc(APP_NAME)}</div>` : ''}</section><main class="content stack">
 ${menuCard('level', 'Уровень жидкости в скважине', '', 'level')}
 ${menuCard('frequency', 'Необходимая частота запуска', '', 'frequency')}
 ${menuCard('importedPump', 'Производительность импортных УЭЦН', 'Пересчёт баррелей в сутки на рабочую частоту', 'foreignPump')}
