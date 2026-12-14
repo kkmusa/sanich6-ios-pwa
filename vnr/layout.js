@@ -67,6 +67,7 @@
   const pointers = new Set();
   let idleTimer = null,
     touchingControls = false,
+    mouseInRevealZone = false,
     keyboardInput = true;
   const inControls = (target) =>
     target instanceof Element &&
@@ -83,6 +84,7 @@
     return (
       pointers.size > 0 ||
       touchingControls ||
+      mouseInRevealZone ||
       (keyboardInput && controlBars.some((bar) => bar.contains(document.activeElement))) ||
       panels.some((panel) => !panel.hidden)
     );
@@ -107,6 +109,26 @@
       keyboardInput = false;
       if (inControls(event.target)) pointers.add(event.pointerId);
       if (pointers.has(event.pointerId) || inRevealZone(event.clientY)) showControls();
+    },
+    { capture: true, passive: true },
+  );
+  document.addEventListener(
+    'pointermove',
+    (event) => {
+      if (event.pointerType !== 'mouse') return;
+      const next = inRevealZone(event.clientY);
+      if (next === mouseInRevealZone) return;
+      mouseInRevealZone = next;
+      if (!controls.classList.contains('vnr-position-idle')) showControls();
+    },
+    { capture: true, passive: true },
+  );
+  window.addEventListener(
+    'pointerout',
+    (event) => {
+      if (event.pointerType !== 'mouse' || event.relatedTarget || !mouseInRevealZone) return;
+      mouseInRevealZone = false;
+      if (!controls.classList.contains('vnr-position-idle')) showControls();
     },
     { capture: true, passive: true },
   );
@@ -166,12 +188,14 @@
   window.addEventListener('blur', () => {
     pointers.clear();
     touchingControls = false;
+    mouseInRevealZone = false;
     showControls();
   });
   window.addEventListener('pagehide', () => {
     clearTimeout(idleTimer);
     pointers.clear();
     touchingControls = false;
+    mouseInRevealZone = false;
     setReadingIdle(false);
   });
   showControls();

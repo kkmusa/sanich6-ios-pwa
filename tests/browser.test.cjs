@@ -881,7 +881,7 @@ test('new shell activation preserves existing VNR, photos and unrelated caches',
     await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
     const keys = await page.evaluate(() => caches.keys());
     assert.ok(!keys.includes('operator-dng-pwa-v21'));
-    assert.ok(keys.includes('operator-dng-pwa-v3.0.38'));
+    assert.ok(keys.includes('operator-dng-pwa-v3.0.39'));
     assert.ok(keys.includes('unrelated-app'));
     const present = await page.evaluate(async () => {
       const a = await (await caches.open('operator-dng-vnr-pages-v1')).match('vnr/pages/001.jpg'),
@@ -1382,6 +1382,14 @@ test('VNR controls stay hidden while reading and return from the top zone or key
     await frame.locator('body').dispatchEvent('pointerdown', { pointerId: 94, pointerType: 'mouse', clientY: 20 });
     await frame.locator('body').dispatchEvent('pointerup', { pointerId: 94, pointerType: 'mouse', clientY: 20 });
     assert.equal(await bar.evaluate((node) => node.classList.contains('vnr-position-idle')), false);
+    await frame.locator('body').dispatchEvent('pointermove', { pointerId: 94, pointerType: 'mouse', clientY: 20 });
+    await page.waitForTimeout(1700);
+    assert.equal(
+      await bar.evaluate((node) => node.classList.contains('vnr-position-idle')),
+      false,
+      'На ПК панель не должна скрываться, пока курсор находится в верхней зоне',
+    );
+    await frame.locator('body').dispatchEvent('pointermove', { pointerId: 94, pointerType: 'mouse', clientY: 300 });
     await frame.locator('.vnr-position-idle').waitFor({ state: 'attached' });
     await frame.locator('#vnr-position').press('ArrowRight');
     await page.waitForTimeout(1700);
