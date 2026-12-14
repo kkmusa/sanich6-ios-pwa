@@ -119,6 +119,15 @@ function publicationModes(directory) {
   }
 }
 includeSafetyMedia(root, destination);
+// The primary Android launcher crops adaptive icons. Keep the tower and tip inside its safe zone.
+const androidIcon = "assets/icons/android-512.png";
+fs.copyFileSync(path.join(root, "safety-media/android-512.png"), path.join(destination, androidIcon));
+const primaryManifest = JSON.parse(fs.readFileSync(path.join(destination, "manifest.webmanifest"), "utf8"));
+for (const icon of primaryManifest.icons) icon.purpose = "any";
+primaryManifest.icons.push({ src: androidIcon, sizes: "512x512", type: "image/png", purpose: "maskable" });
+fs.writeFileSync(path.join(destination, "manifest.webmanifest"), JSON.stringify(primaryManifest, null, 2) + "\n");
+const primaryWorker = path.join(destination, "sw.js");
+fs.writeFileSync(primaryWorker, fs.readFileSync(primaryWorker, "utf8").replace("const SHELL = [", "const SHELL = [\n  \"./" + androidIcon + "\","));
 publicationModes(destination);
 const built = spawnSync(process.execPath, [path.join(root, 'scripts/check.mjs'), destination], {
   stdio: 'inherit',
