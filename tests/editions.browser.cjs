@@ -193,7 +193,10 @@ test('three editions have separate install identities, correct assistant access 
     assert.doesNotMatch(await withoutPage.locator('main').textContent(),
       /Аварийные остановки и нештатные режимы/);
     await authorPage.evaluate(() => go('reference'));
-    assert.equal(await authorPage.locator('.menu-card', { hasText: 'Помощник оператора' }).count(), 1);
+    assert.equal(await authorPage.locator('.menu-card', { hasText: 'Помощник оператора' }).count(), 0);
+    assert.equal(await authorPage.locator('.bottom-nav button', { hasText: 'Помощник' }).count(), 1);
+    assert.equal(await formalPage.locator('.bottom-nav button', { hasText: 'Помощник' }).count(), 1);
+    assert.equal(await withoutPage.locator('.bottom-nav button', { hasText: 'Помощник' }).count(), 0);
     assert.ok(await withoutPage.locator('.menu-card').count() > 0,
       'Redirect from the removed assistant must show a usable reference screen');
     const formalDisplay = [...formal].sort((left, right) =>

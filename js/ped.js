@@ -275,7 +275,7 @@ function renderAssistant() {
   ) {
     app.innerHTML = screen(
       `${topbarTo('Помощник оператора')}<main class="content"><div class="card" role="status">Не удалось загрузить инструкции. Подключитесь к интернету и обновите приложение.</div></main>`,
-      'reference',
+      'assistant',
     );
     return;
   }
@@ -288,7 +288,7 @@ function renderAssistant() {
   if (selected === undefined || selected === null) {
     app.innerHTML = screen(
       `${topbarTo('Помощник оператора')}<main class="content stack"><div class="section-title">Выберите ситуацию</div>${orderedTopics.map((t, i) => `<div class="card assistant-topic" onclick="state.assistantIndex=${i};renderAssistant()"><b>${esc(t.title)}</b><span>›</span></div>`).join('')}</main>`,
-      'reference',
+      'assistant',
     );
     return;
   }
@@ -298,7 +298,7 @@ function renderAssistant() {
     : null;
   app.innerHTML = screen(
     `${topbarTo(t.title, 'assistant')}<main class="content${APP_EDITION === 'reglament' ? ' assistant-document stack' : ''}">${author ? assistantCard(author, 'Порядок работы', 'assistant-author') : ''}${assistantCard(t, author ? 'Требования регламента' : '', APP_EDITION === 'reglament' ? 'assistant-reglament' : '')}</main>`,
-    'reference',
+    'assistant',
   );
   document.querySelector('.back').onclick = () => {
     state.assistantIndex = null;

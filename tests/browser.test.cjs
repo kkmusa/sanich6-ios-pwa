@@ -881,7 +881,7 @@ test('new shell activation preserves existing VNR, photos and unrelated caches',
     await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
     const keys = await page.evaluate(() => caches.keys());
     assert.ok(!keys.includes('operator-dng-pwa-v21'));
-    assert.ok(keys.includes('operator-dng-pwa-v3.0.39'));
+    assert.ok(keys.includes('operator-dng-pwa-v3.0.40'));
     assert.ok(keys.includes('unrelated-app'));
     const present = await page.evaluate(async () => {
       const a = await (await caches.open('operator-dng-vnr-pages-v1')).match('vnr/pages/001.jpg'),
@@ -1006,9 +1006,15 @@ test('history retains older entries beyond 150, paginates and deletes individual
     );
   }));
 
-test('version 3: fifth Technologist tab contains all six Android tools; level units and order match', () =>
+test('version 3: bottom navigation exposes the operator assistant and data; Technologist tools match', () =>
   withPage(async (page) => {
-    assert.equal(await page.locator('.bottom-nav .nav-btn').count(), 5);
+    assert.deepEqual(
+      await page.locator('.bottom-nav .nav-btn span:last-child').allTextContents(),
+      ['Назад', 'Главная', 'Технолог', 'История', 'Помощник', 'Данные'],
+    );
+    await page.locator('.bottom-nav button').filter({ hasText: 'Помощник' }).click();
+    assert.equal(await page.evaluate(() => state.route), 'assistant');
+    assert.equal(await page.locator('.bottom-nav button.active').textContent(), '🛠Помощник');
     await page.locator('.bottom-nav button').filter({ hasText: 'Технолог' }).click();
     for (const route of ['rpd', 'flow', 'upr', 'apv', 'sko', 'temperatureSetpoint'])
       assert.equal(await page.locator(`[onclick="go('${route}')"]`).count(), 1);
