@@ -30,9 +30,9 @@ fs.writeFileSync(path.join(root, 'vnr/search-data.js'), `const wordPages=${JSON.
 
 const old = fs.readFileSync(path.join(root, 'vnr/index.html'), 'utf8');
 const prefix = old.slice(0, old.indexOf('<section class="page"'))
-  .replaceAll('max="207"', 'max="215"').replaceAll('/ 207', '/ 215').replaceAll('v=3.0.36', 'v=3.0.40');
+  .replaceAll('max="207"', 'max="215"').replaceAll('/ 207', '/ 215').replaceAll('v=3.0.36', 'v=3.0.41');
 const suffix = old.slice(old.indexOf('<script src="search-data.js'))
-  .replaceAll('v=3.0.36', 'v=3.0.40');
+  .replaceAll('v=3.0.36', 'v=3.0.41');
 let body = '';
 let internal = 0, external = 0;
 for (let i = 0; i < xmlPages.length; i++) {

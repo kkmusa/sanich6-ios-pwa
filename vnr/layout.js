@@ -107,7 +107,10 @@
     'pointerdown',
     (event) => {
       keyboardInput = false;
-      if (inControls(event.target)) pointers.add(event.pointerId);
+      if (
+        inControls(event.target) ||
+        (event.pointerType !== 'mouse' && inRevealZone(event.clientY))
+      ) pointers.add(event.pointerId);
       if (pointers.has(event.pointerId) || inRevealZone(event.clientY)) showControls();
     },
     { capture: true, passive: true },
@@ -146,8 +149,8 @@
     'touchstart',
     (event) => {
       keyboardInput = false;
-      if (inControls(event.target)) touchingControls = true;
       const touch = event.touches[0];
+      if (inControls(event.target) || inRevealZone(touch?.clientY)) touchingControls = true;
       if (touchingControls || inRevealZone(touch?.clientY)) showControls();
     },
     { capture: true, passive: true },

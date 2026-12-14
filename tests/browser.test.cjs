@@ -881,7 +881,7 @@ test('new shell activation preserves existing VNR, photos and unrelated caches',
     await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
     const keys = await page.evaluate(() => caches.keys());
     assert.ok(!keys.includes('operator-dng-pwa-v21'));
-    assert.ok(keys.includes('operator-dng-pwa-v3.0.40'));
+    assert.ok(keys.includes('operator-dng-pwa-v3.0.41'));
     assert.ok(keys.includes('unrelated-app'));
     const present = await page.evaluate(async () => {
       const a = await (await caches.open('operator-dng-vnr-pages-v1')).match('vnr/pages/001.jpg'),
@@ -1374,6 +1374,12 @@ test('VNR controls stay hidden while reading and return from the top zone or key
     assert.equal(await bar.evaluate((node) => node.classList.contains('vnr-position-idle')), true);
     assert.equal(await page.locator('.vnr-screen').evaluate((node) => node.classList.contains('vnr-reading-idle')), true);
     await frame.locator('body').dispatchEvent('pointerdown', { pointerId: 91, pointerType: 'touch', clientY: 20 });
+    await page.waitForTimeout(1700);
+    assert.equal(
+      await bar.evaluate((node) => node.classList.contains('vnr-position-idle')),
+      false,
+      'На телефоне панель не должна скрываться, пока палец удерживается в верхней зоне',
+    );
     await frame.locator('body').dispatchEvent('pointerup', { pointerId: 91, pointerType: 'touch', clientY: 20 });
     await page.waitForTimeout(250);
     assert.equal(await bar.evaluate((node) => node.classList.contains('vnr-position-idle')), false);
