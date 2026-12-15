@@ -27,7 +27,7 @@ export function includeSafetyMedia(root, dest) {
   const safety = read('js/safety.js').replace('function renderSafety() {','function renderSafety() {\n  renderSafetyContent();\n  attachSafetyMedia();\n}\nfunction renderSafetyContent() {');
   write('js/safety.js',safety+'\n'+viewer);
   write('styles.css',read('styles.css')+'\n'+css);
-  const hash = createHash('sha256').update(viewer+css).digest('hex').slice(0,12);
+  const hash = createHash('sha256').update(safety+viewer+css).digest('hex').slice(0,12);
   for (const file of ['index.html','sw.js']) {
     let source = read(file).replace(/(js\/safety.js|styles.css)\?v=[\d.]+/g,'$1?v='+hash);
     if (file === 'sw.js') source = source.replace('const SHELL = [','const SHELL = [\n'+paths.map(p=>'  '+JSON.stringify(p)+',').join('\n'));

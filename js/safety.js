@@ -81,7 +81,6 @@ function safetyDetail(r) {
     <h2>${undated ? 'О чём урок' : 'Что произошло'}</h2><p>${esc(r.story)}</p>
     <h2>${alert ? 'Предварительные причины' : undated ? 'В чём опасность' : 'Причины'}</h2><p>${esc(r.cause)}</p>
     <div class="safety-note"><strong>${alert ? 'Важно' : 'Как предотвратить'}</strong><p>${esc(r.lesson)}</p></div>
-    <small>Краткий пересказ. При работе руководствуйтесь действующими инструкциями предприятия.</small>
   </article>`;
 }
 
