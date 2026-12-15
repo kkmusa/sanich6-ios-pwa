@@ -119,15 +119,23 @@ function publicationModes(directory) {
   }
 }
 includeSafetyMedia(root, destination);
-// The primary Android launcher crops adaptive icons. Keep the tower and tip inside its safe zone.
-const androidIcon = "assets/icons/android-512.png";
-fs.copyFileSync(path.join(root, "safety-media/android-512.png"), path.join(destination, androidIcon));
-const primaryManifest = JSON.parse(fs.readFileSync(path.join(destination, "manifest.webmanifest"), "utf8"));
-for (const icon of primaryManifest.icons) icon.purpose = "any";
-primaryManifest.icons.push({ src: androidIcon, sizes: "512x512", type: "image/png", purpose: "maskable" });
-fs.writeFileSync(path.join(destination, "manifest.webmanifest"), JSON.stringify(primaryManifest, null, 2) + "\n");
-const primaryWorker = path.join(destination, "sw.js");
-fs.writeFileSync(primaryWorker, fs.readFileSync(primaryWorker, "utf8").replace("const SHELL = [", "const SHELL = [\n  \"./" + androidIcon + "\","));
+// Keep the full emblem inside Android launcher masks for every icon fallback.
+const primaryManifestPath = path.join(destination, 'manifest.webmanifest');
+const primaryManifest = JSON.parse(fs.readFileSync(primaryManifestPath, 'utf8'));
+const launcher = size => 'assets/icons/launcher-v5-' + size + '.png';
+for (const size of [180, 192, 512]) {
+  fs.copyFileSync(path.join(root, 'safety-media', path.basename(launcher(size))), path.join(destination, launcher(size)));
+}
+primaryManifest.icons = [192, 512].map(size => ({
+  src: launcher(size), sizes: size + 'x' + size, type: 'image/png', purpose: 'any maskable',
+}));
+fs.writeFileSync(primaryManifestPath, JSON.stringify(primaryManifest, null, 2) + '\n');
+for (const file of ['index.html', 'sw.js']) {
+  const target = path.join(destination, file);
+  let contents = fs.readFileSync(target, 'utf8').replace(/assets\/icons\/icon-(180|192|512)\.png\?v=3/g, (_, size) => launcher(size));
+  if (file === 'index.html') contents = contents.replace('</head>', '<link rel="icon" sizes="192x192" href="' + launcher(192) + '" />\n  </head>');
+  fs.writeFileSync(target, contents);
+}
 publicationModes(destination);
 const built = spawnSync(process.execPath, [path.join(root, 'scripts/check.mjs'), destination], {
   stdio: 'inherit',
