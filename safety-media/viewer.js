@@ -4,7 +4,6 @@ function attachSafetyMedia() {
   const article = document.querySelector('.safety-page article');
   if (!article) return;
   const record = safetyRecords.find(r => state.route === 'safety-' + r.id);
-  const figure = article.querySelector('figure');
   const files = safetyImages[record.id] || [];
   const controls = document.createElement('div');
   controls.className = 'safety-images';
@@ -16,7 +15,7 @@ function attachSafetyMedia() {
     button.onclick = () => showSafetyMedia(content, record.title);
     return button;
   };
-  figure.after(controls);
+  article.querySelector("h1").after(controls);
   files.forEach((file,i) => {
     const image = new Image();
     image.alt = record.title + ' · ' + (i+1);
@@ -25,9 +24,6 @@ function attachSafetyMedia() {
     image.onerror = () => button.remove();
     controls.append(button);
   });
-  const button = launch(document.createTextNode('⤢  Увеличить схему'), 'Увеличить схему');
-  button.onclick = () => showSafetyMedia(figure, record.title);
-  controls.append(button);
 }
 
 function showSafetyMedia(source, title) {

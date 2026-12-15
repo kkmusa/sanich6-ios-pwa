@@ -78,9 +78,6 @@ function safetyDetail(r) {
   return `<article class="card">
     <small>${undated ? 'Урок' : (alert ? 'Молния' : 'Урок') + ' № ' + r.id + ' · ' + r.date}</small>
     <h1>${esc(r.title)}</h1>
-    <figure aria-label="Схема события"><span>${safetyDrawing(r.id)}${esc(r.start)}</span>
-      <svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><path d="M1 11h26m-9-9 9 9-9 9" stroke="currentColor" stroke-width="3" fill="none"/></svg>
-      <span>${esc(r.end)}</span></figure>
     <h2>${undated ? 'О чём урок' : 'Что произошло'}</h2><p>${esc(r.story)}</p>
     <h2>${alert ? 'Предварительные причины' : undated ? 'В чём опасность' : 'Причины'}</h2><p>${esc(r.cause)}</p>
     <div class="safety-note"><strong>${alert ? 'Важно' : 'Как предотвратить'}</strong><p>${esc(r.lesson)}</p></div>
@@ -88,22 +85,3 @@ function safetyDetail(r) {
   </article>`;
 }
 
-// Контурные рисунки для первого блока каждой схемы.
-function safetyDrawing(id) {
-  const signs = [
-    ['204240 199990 203122 198355 197402 196460 192616 183846 reverse',
-     'M2 23V8h23v15H12m13-10h8l5 6v4h-3M4 23h-2m23 0h2M8 19a4 4 0 1 0 .1 0M31 19a4 4 0 1 0 .1 0'],
-    ['200771 200249 197906 195749 automation',
-     'M22 2 10 17h9l-2 12 13-16h-9zM5 8v17h6M29 5h6v17'],
-    ['195691 wheel','M20 2a13 13 0 1 0 .1 0M20 9a6 6 0 1 0 .1 0M20 14v2'],
-    ['198992','M20 27 5 13C-1 4 12-2 20 8 28-2 41 4 35 13L20 27M9 15h6l3-5 4 10 3-5h6'],
-    ['202652 207261 206721 202554 195696 168033',
-     'M3 28h34M10 28 18 2h4l8 26M14 16h12L11 27h18L14 16 24 9H16M5 16V4h12M2 16h6v5H2z'],
-    ['189817 198957 opening','M2 12h10v16m16 0V12h10M20 2v17m-5-5 5 5 5-5M2 16h6m24 0h6'],
-    ['197419','M2 9h12v10H2M38 9H26v10h12M10 6v16M30 6v16M20 2v5m-4 19 4-5 4 5'],
-    ['speed','M4 24a17 17 0 1 1 32 0zM20 20l9-10M9 16H6m28 0h-3M20 4v3M10 8l2 2'],
-  ];
-  const path = signs.find(([ids]) => ids.split(' ').includes(id))?.[1] ||
-    'M14 5a3 3 0 1 0 .1 0M5 17l9-4 9 5 9-6M17 15l-5 8H5m7 0 11 4M26 27h12v-6h-8';
-  return `<svg aria-hidden="true" width="40" height="30" viewBox="0 0 40 30" fill="none" stroke="#ffd100" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${path}"/></svg>`;
-}
