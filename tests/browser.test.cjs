@@ -1932,7 +1932,7 @@ test('level distinguishes vertical result and interpolated measured depth from i
     assert.equal(await page.evaluate(() => calculationHistory()[0].method), 'Пересчёт по инклинометрии');
   }));
 
-test('safety library opens 33 distinct cards without diagrams and returns to each list offline', () =>
+test('safety library opens 39 distinct cards without diagrams and returns to each list offline', () =>
   withPage(async (page) => {
     await page.setViewportSize({ width: 320, height: 640 });
     await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
@@ -1940,7 +1940,7 @@ test('safety library opens 33 distinct cards without diagrams and returns to eac
     await page.reload();
     await page.waitForSelector('.safety-tools');
     const seen = new Set();
-    for (const [label, count] of [['Молнии', 4], ['Уроки', 29]]) {
+    for (const [label, count] of [['Молнии', 8], ['Уроки', 31]]) {
       await page.getByLabel(label, { exact: true }).click();
       const rows = page.locator('.safety-row');
       assert.equal(await rows.count(), count);
@@ -1956,5 +1956,5 @@ test('safety library opens 33 distinct cards without diagrams and returns to eac
       }
       await page.locator('.topbar .back').click();
     }
-    assert.equal(seen.size, 33);
+    assert.equal(seen.size, 39);
   }));
