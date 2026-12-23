@@ -75,6 +75,10 @@ function renderSafety() {
   const group = item?.group || state.route;
   const heading = {alerts:'Молнии',lessons:'Уроки','safety-system':'Системные уроки'}[group];
   const rows = safetyRecords.filter(r => r.group === group);
+  if (group === "alerts") {
+    const dateKey = row => row.date.split(".").reverse().join("");
+    rows.sort((a, b) => dateKey(b).localeCompare(dateKey(a)) || Number(b.id) - Number(a.id));
+  }
   const body = item ? safetyDetail(item) : `<h2>${heading} · ${rows.length}</h2>${rows.map(r => `
     <button class="card safety-row" onclick="go('safety-${r.id}')">
       <span>${r.number ? `<small>№ ${r.number}</small>` : r.date ? `<small>${r.date} · № ${r.id}</small>` : ''}${esc(r.title)}</span>
