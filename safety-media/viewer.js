@@ -20,7 +20,7 @@ function attachSafetyMedia() {
     const image = new Image();
     image.alt = record.title + ' · ' + (i+1);
     image.src = file;
-    const button = launch(image, 'Увеличить фото ' + (i+1));
+    const button = launch(image, record.number && !i ? 'Увеличить системный урок' : 'Увеличить фото ' + (i+1));
     image.onerror = () => button.remove();
     controls.append(button);
   });
@@ -40,12 +40,12 @@ function showSafetyMedia(source, title) {
   function zoom(value) {
     const x = (viewport.scrollLeft + viewport.clientWidth/2) / viewport.scrollWidth;
     const y = (viewport.scrollTop + viewport.clientHeight/2) / viewport.scrollHeight;
-    scale = Math.min(4, Math.max(1,value));
+    scale = Math.min(6, Math.max(1,value));
     frame.style.width = frame.style.height = scale*100 + '%';
     if (source.tagName === "FIGURE") frame.firstElementChild.style.fontSize = (16*scale) + "px";
     reset.textContent = scale*100 + '%';
     minus.disabled = scale === 1;
-    plus.disabled = scale === 4;
+    plus.disabled = scale === 6;
     viewport.scrollLeft = viewport.scrollWidth*x - viewport.clientWidth/2;
     viewport.scrollTop = viewport.scrollHeight*y - viewport.clientHeight/2;
   }

@@ -11,3 +11,22 @@ dialog.safety-view[open] { position:fixed; inset:0; margin:0; width:100%; max-wi
 .media-scroll { overflow:auto; overscroll-behavior:contain }
 .media-scroll > div { display:grid; place-items:center; grid-template:100% / 100%; }
 .media-scroll img { width:100%; height:100%; object-fit:contain }
+.safety-tools { display:grid; grid-template-columns:repeat(2,44px); }
+.safety-tools button:nth-child(2) { background:#ffdf4c; border:2px solid white; }
+.safety-tools button:nth-child(3) { grid-column:2; background:#212121; color:#ffda25; border:2px solid #fff; }
+.safety-page { --stripe:repeating-linear-gradient(130deg,#171717 0 7px,#ffd400 7px 14px); }
+.safety-page .safety-row { border:1px solid #ddd; border-left:6px solid var(--accent); }
+.is-system .safety-row { background:var(--stripe) left/9px 100% no-repeat,white; border-left:0; padding-left:22px; }
+.safety-page article.card { padding:12px; border:2px solid var(--accent); }
+.safety-page article.card > small { color:var(--ink); font-weight:800; text-transform:uppercase; }
+.safety-page article.card > h2,.safety-page .safety-note strong {
+  display:block; background:var(--accent); color:#201d12; text-transform:uppercase;
+  text-align:center; font-size:14px; padding:7px; border-radius:5px; margin:16px 0 8px;
+}
+.safety-page.is-alert article.card > h2,.safety-page.is-alert .safety-note strong { color:white; }
+.safety-page .safety-note { padding:0 0 10px; text-align:center; margin-bottom:0; color:#9b182a; font-weight:700; }
+.safety-note p { padding:0 10px; }
+.is-system article.card { border:0; padding:0; box-shadow:none; background:transparent; }
+.is-system .safety-images button:first-child { border-radius:2px; }
+.is-system .safety-images button:first-child img { max-height:none; }
+@media(max-width:319px){.safety-tools {grid-template-columns:44px}.safety-tools button:nth-child(3){grid-column:1}}

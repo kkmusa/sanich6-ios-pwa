@@ -22,9 +22,17 @@ export function includeSafetyMedia(root, dest) {
       (index[id] ||= []).push(url);
     }
   }
+  const catalog = JSON.parse(fs.readFileSync(path.join(media,'catalog.json'),'utf8'));
+  for (const {id,number} of catalog) {
+    const data = fs.readFileSync(path.join(media,'pages',number+'.jpg'));
+    const url = './assets/'+createHash('sha256').update(data).digest('hex').slice(0,12)+'-lesson-'+number+'.jpg';
+    write(url,data);
+    paths.push(url);
+    index[id] = [url,...(index[id] || [])];
+  }
   const viewer = fs.readFileSync(path.join(media,'viewer.js'),'utf8').replace('/*PHOTO_INDEX*/ {}',JSON.stringify(index));
   const css = fs.readFileSync(path.join(media,'viewer.css'),'utf8');
-  const safety = read('js/safety.js').replace('function renderSafety() {','function renderSafety() {\n  renderSafetyContent();\n  attachSafetyMedia();\n}\nfunction renderSafetyContent() {');
+  const safety = read('js/safety.js').replace('/*CATALOG*/ []', JSON.stringify(catalog)).replace('function renderSafety() {','function renderSafety() {\n  renderSafetyContent();\n  attachSafetyMedia();\n}\nfunction renderSafetyContent() {');
   write('js/safety.js',safety+'\n'+viewer);
   write('styles.css',read('styles.css')+'\n'+css);
   const hash = createHash('sha256').update(safety+viewer+css).digest('hex').slice(0,12);

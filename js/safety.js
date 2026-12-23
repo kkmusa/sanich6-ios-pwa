@@ -58,35 +58,40 @@ function safetyIcon(alert) {
     : '<path d="M5 3h13a3 3 0 0 1 3 3v2h-4M5 3a3 3 0 0 0-3 3v2h5M5 3q2 0 2 3v11m10-9q0-5 2-4M17 8v10q0 3-3 3H6q-3 0-3-4h10q0 4 2 4M10 8h4m-4 4h4"/>'}</svg>`;
 }
 
+const systemCatalog = /*CATALOG*/ [];
+for (const page of systemCatalog) {
+  const existing = safetyRecords.find(r => r.id === page.id);
+  if (existing) safetyRecords.splice(safetyRecords.indexOf(existing), 1);
+  safetyRecords.push({...page, group:'safety-system'});
+}
+
 function safetyButtons() {
-  return `<div class="safety-tools"><button onclick="go('alerts')" aria-label="Молнии">${safetyIcon(true)}</button><button onclick="go('lessons')" aria-label="Уроки">${safetyIcon(false)}</button></div>`;
+  const book = '<svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>';
+  return `<div class="safety-tools"><button onclick="go('alerts')" aria-label="Молнии">${safetyIcon(true)}</button><button onclick="go('lessons')" aria-label="Уроки">${safetyIcon(false)}</button>${systemCatalog.length ? `<button onclick="go('safety-system')" aria-label="Системные уроки">${book}</button>` : ''}</div>`;
 }
 
 function renderSafety() {
   const item = safetyRecords.find(r => state.route === 'safety-' + r.id);
-  const alert = (item?.group || state.route) === 'alerts';
-  const heading = alert ? 'Молнии' : 'Уроки';
-  const body = item ? safetyDetail(item) : (alert ? ['alerts'] : ['lessons']).map(group => {
-    const rows = safetyRecords.filter(r => r.group === group);
-    const label = {alerts:'Сводка происшествий',lessons:'Все уроки'}[group];
-    return `<h2>${label} · ${rows.length}</h2>${rows.map(r => `
-      <button class="card safety-row" onclick="go('safety-${r.id}')">
-        <span>${r.date ? `<small>${r.date} · № ${r.id}</small>` : ''}${esc(r.title)}</span>
-        <span aria-hidden="true">›</span>
-      </button>`).join('')}`;
-  }).join('');
-  app.innerHTML = screen(topbar(heading) + `<main class="content safety-page ${alert ? 'is-alert':''}">${body}</main>`, '');
+  const group = item?.group || state.route;
+  const heading = {alerts:'Молнии',lessons:'Уроки','safety-system':'Системные уроки'}[group];
+  const rows = safetyRecords.filter(r => r.group === group);
+  const body = item ? safetyDetail(item) : `<h2>${heading} · ${rows.length}</h2>${rows.map(r => `
+    <button class="card safety-row" onclick="go('safety-${r.id}')">
+      <span>${r.number ? `<small>№ ${r.number}</small>` : r.date ? `<small>${r.date} · № ${r.id}</small>` : ''}${esc(r.title)}</span>
+      <span aria-hidden="true">›</span>
+    </button>`).join('')}`;
+  app.innerHTML = screen(topbar(heading) + `<main class="content safety-page ${group === 'alerts' ? 'is-alert':group === 'safety-system' ? 'is-system':''}">${body}</main>`, '');
 }
 
 function safetyDetail(r) {
+  if (r.number) return `<article class="card"><small>Системный урок № ${r.number}</small><h1>${esc(r.title)}</h1></article>`;
   const alert = r.group === 'alerts';
   const undated = !r.date;
   return `<article class="card">
     <small>${undated ? 'Урок' : (alert ? 'Молния' : 'Урок') + ' № ' + r.id + ' · ' + r.date}</small>
     <h1>${esc(r.title)}</h1>
-    <h2>${undated ? 'О чём урок' : 'Что произошло'}</h2><p>${esc(r.story)}</p>
-    <h2>${alert ? 'Предварительные причины' : undated ? 'В чём опасность' : 'Причины'}</h2><p>${esc(r.cause)}</p>
-    <div class="safety-note"><strong>${alert ? 'Важно' : 'Как предотвратить'}</strong><p>${esc(r.lesson)}</p></div>
+    <h2>${undated ? 'О чём урок' : 'Обстоятельства'}</h2><p>${esc(r.story)}</p>
+    <h2>${alert ? 'Предварительные причины' : undated ? 'В чём опасность' : 'Причины происшествия'}</h2><p>${esc(r.cause)}</p>
+    <div class="safety-note"><strong>${alert ? 'Важно!' : 'Извлечённые уроки'}</strong><p>${esc(r.lesson)}</p></div>
   </article>`;
 }
-
