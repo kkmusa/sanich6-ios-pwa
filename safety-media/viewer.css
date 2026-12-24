@@ -26,7 +26,9 @@ dialog.safety-view[open] { position:fixed; inset:0; margin:0; width:100%; max-wi
 .safety-page.is-alert article.card > h2,.safety-page.is-alert .safety-note strong { color:white; }
 .safety-page .safety-note { padding:0 0 10px; text-align:center; margin-bottom:0; color:#9b182a; font-weight:700; }
 .safety-note p { padding:0 10px; }
-.is-system article.card { border:0; padding:0; box-shadow:none; background:transparent; }
-.is-system .safety-images button:first-child { border-radius:2px; }
-.is-system .safety-images button:first-child img { max-height:none; }
+.safety-page.is-system article.card { border:6px solid transparent; background:linear-gradient(white,white) padding-box,var(--stripe) border-box; }
+.is-system article.card p { font-size:18px; line-height:1.5; text-align:left; }
+.is-system article.card .safety-note p { padding:0; }
+.lesson-original { width:100%; min-height:46px; border:0; border-radius:10px; background:#212121; color:#ffdf4c; font-weight:700; font-size:16px; }
 @media(max-width:319px){.safety-tools {grid-template-columns:44px}.safety-tools button:nth-child(3){grid-column:1}}
+.is-system article.card { overflow-wrap:anywhere; min-width:0; }

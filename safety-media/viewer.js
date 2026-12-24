@@ -22,7 +22,12 @@ function attachSafetyMedia() {
     image.src = file;
     const button = launch(image, record.number && !i ? 'Увеличить системный урок' : 'Увеличить фото ' + (i+1));
     image.onerror = () => button.remove();
-    controls.append(button);
+    if (record.number && !i) {
+      button.className = 'lesson-original';
+      button.textContent = 'Открыть оригинал';
+      button.removeAttribute('aria-label');
+      article.append(button);
+    } else controls.append(button);
   });
 }
 
@@ -55,7 +60,7 @@ function showSafetyMedia(source, title) {
   frame.onclick = () => zoom(scale === 1 ? 2 : 1);
   close.onclick = () => modal.close();
   modal.onclose = () => modal.remove();
-  source.closest('article').append(modal);
+  document.querySelector('.safety-page article').append(modal);
   modal.showModal();
   zoom(1);
 }

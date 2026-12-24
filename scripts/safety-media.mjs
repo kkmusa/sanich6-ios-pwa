@@ -28,7 +28,11 @@ export function includeSafetyMedia(root, dest) {
     const url = './assets/'+createHash('sha256').update(data).digest('hex').slice(0,12)+'-lesson-'+number+'.jpg';
     write(url,data);
     paths.push(url);
-    index[id] = [url,...(index[id] || [])];
+    const scene = fs.readFileSync(path.join(media,'scenes',number+'.jpg'));
+    const photo = './assets/'+createHash('sha256').update(scene).digest('hex').slice(0,12)+'-scene-'+number+'.jpg';
+    write(photo,scene);
+    paths.push(photo);
+    index[id] = [url,photo];
   }
   const viewer = fs.readFileSync(path.join(media,'viewer.js'),'utf8').replace('/*PHOTO_INDEX*/ {}',JSON.stringify(index));
   const css = fs.readFileSync(path.join(media,'viewer.css'),'utf8');

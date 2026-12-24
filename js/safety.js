@@ -88,14 +88,13 @@ function renderSafety() {
 }
 
 function safetyDetail(r) {
-  if (r.number) return `<article class="card"><small>Системный урок № ${r.number}</small><h1>${esc(r.title)}</h1></article>`;
   const alert = r.group === 'alerts';
   const undated = !r.date;
   return `<article class="card">
-    <small>${undated ? 'Урок' : (alert ? 'Молния' : 'Урок') + ' № ' + r.id + ' · ' + r.date}</small>
+    <small>${r.number ? 'Системный урок № ' + r.number : undated ? 'Урок' : (alert ? 'Молния' : 'Урок') + ' № ' + r.id + ' · ' + r.date}</small>
     <h1>${esc(r.title)}</h1>
-    <h2>${undated ? 'О чём урок' : 'Обстоятельства'}</h2><p>${esc(r.story)}</p>
+    <h2>${r.number ? 'Что произошло' : undated ? 'О чём урок' : 'Обстоятельства'}</h2><p>${esc(r.story)}</p>
     <h2>${alert ? 'Предварительные причины' : undated ? 'В чём опасность' : 'Причины происшествия'}</h2><p>${esc(r.cause)}</p>
-    <div class="safety-note"><strong>${alert ? 'Важно!' : 'Извлечённые уроки'}</strong><p>${esc(r.lesson)}</p></div>
+    <div class="safety-note"><strong>${r.number ? 'Как избежать опасности' : alert ? 'Важно!' : 'Извлечённые уроки'}</strong><p>${esc(r.lesson)}</p></div>
   </article>`;
 }
