@@ -862,7 +862,7 @@ button {
     opacity 0.15s ease,
     transform 0.18s ease;
 }
-.vnr-screen.vnr-reading-idle .topbar {
+html:not(.manual-landscape) .vnr-screen.vnr-reading-idle .topbar {
   min-height: 0;
   max-height: 0;
   padding-top: 0;
@@ -888,19 +888,25 @@ button {
     overflow: hidden;
   }
   html.manual-landscape #app {
+    min-height: 0;
     position: fixed;
     top: 0;
     left: 0;
-    width: 100vh;
-    height: 100vw;
+    width: 100dvh;
+    height: 100dvw;
     overflow: hidden;
-    transform: translateX(100vw) rotate(90deg);
+    transform: translateX(100dvw) rotate(90deg);
     transform-origin: top left;
   }
   html.manual-landscape .vnr-screen {
-    width: 100vh;
-    height: 100vw;
+    width: 100dvh;
+    height: 100dvw;
   }
+  html.manual-landscape .vnr-screen .topbar {
+    padding: 3px calc(10px + var(--safe-bottom)) 3px calc(10px + var(--safe-top));
+    transition: none;
+  }
+  html.manual-landscape .vnr-rotate { flex: 0 0 46px; }
   html.manual-landscape .vnr-screen + .bottom-nav {
     display: none;
   }

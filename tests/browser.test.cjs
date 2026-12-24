@@ -1958,3 +1958,24 @@ test('safety library opens 39 distinct cards without diagrams and returns to eac
     }
     assert.equal(seen.size, 39);
   }));
+test('VNR manual rotation keeps the return button tappable after reader controls hide', () =>
+  withPage(async (page) => {
+    await go(page, 'vnr');
+    await page.frameLocator('iframe').locator('#vnr-position').waitFor();
+    const rotate = page.locator('.vnr-rotate');
+    await rotate.tap();
+    await page.frameLocator('iframe').locator('body').evaluate(() =>
+      parent.postMessage({ type: 'vnr-reading-idle', idle: true }, location.origin));
+    await page.waitForSelector('.vnr-reading-idle', { state: 'attached' });
+    await page.setViewportSize({ width: 320, height: 568 });
+    await page.waitForTimeout(350);
+    assert.ok(await rotate.evaluate(button => {
+      const r = button.getBoundingClientRect();
+      return r.left >= 0 && r.top >= 0 && r.bottom <= innerHeight && r.right <= innerWidth &&
+        document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === button;
+    }));
+    await rotate.tap();
+    assert.equal(await page.locator('html.manual-landscape').count(), 0);
+    assert.equal(await page.locator('.vnr-screen iframe').count(), 1);
+  }));
+
